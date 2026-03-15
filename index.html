@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le numérique éducatif en cours d'anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:    #F4F1ED;
+  --white: #FFFFFF;
+  --ink:   #1A1714;
+  --ink2:  #4A4540;
+  --muted: #9A9289;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow: 0 2px 14px rgba(0,0,0,.07), 0 1px 3px rgba(0,0,0,.04);
+  --shadow-hover: 0 10px 36px rgba(0,0,0,.11), 0 2px 8px rgba(0,0,0,.06);
+}
+
+/* ── PALETTES PAR SECTION ── */
+#s1    { --c: #D95F45; --c-light: #FFF0EC; --c-mid: #FDDDD6; --c-soft: #FEF7F5; }
+#s2    { --c: #7A6D1A; --c-light: #F9F7E3; --c-mid: #EAE49E; --c-soft: #FDFCF3; }
+#s3    { --c: #0E9083; --c-light: #E6F6F4; --c-mid: #C3EBE7; --c-soft: #F2FBFA; }
+#s4    { --c: #6D4FD4; --c-light: #F0ECFD; --c-mid: #D9D0F9; --c-soft: #F8F6FE; }
+#s5    { --c: #C97200; --c-light: #FEF3E0; --c-mid: #FCDDA6; --c-soft: #FFFAF0; }
+#s6    { --c: #158648; --c-light: #EAFAF2; --c-mid: #B8EDD3; --c-soft: #F4FCF8; }
+#s7    { --c: #1D56D4; --c-light: #EBF1FF; --c-mid: #C0D4FA; --c-soft: #F4F7FF; }
+#s8    { --c: #C01F6E; --c-light: #FDEEF6; --c-mid: #F9C4DF; --c-soft: #FEF7FB; }
+#bloom { --c: #7C3AED; --c-light: #F3EFFE; --c-mid: #DDD0FB; --c-soft: #F9F7FE; }
+#samr  { --c: #0891B2; --c-light: #E0F6FB; --c-mid: #A5E1EE; --c-soft: #F0FBFD; }
+#motiv { --c: #B04B00; --c-light: #FDF2EA; --c-mid: #F8D4B8; --c-soft: #FEF9F5; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--white);
+  padding: 4rem 5rem 3.5rem;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  position: relative; overflow: hidden;
+}
+.header-blobs { position: absolute; inset: 0; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(65px); opacity: .38; }
+.blob-1 { width: 320px; height: 320px; background: #FFCFC3; top: -90px; right: 4%; }
+.blob-2 { width: 220px; height: 220px; background: #B8EDE7; bottom: -70px; right: 22%; }
+.blob-3 { width: 200px; height: 200px; background: #DDD5FF; top: 10px; right: 33%; }
+.blob-4 { width: 160px; height: 160px; background: #FFE4A8; top: 30px; right: 55%; }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.4rem;
+}
+header h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 700; line-height: 1.08; letter-spacing: -.02em;
+  color: var(--ink); max-width: 660px;
+}
+header h1 .hi {
+  font-style: italic; font-weight: 300; color: #D95F45; position: relative;
+}
+header h1 .hi::after {
+  content: ''; position: absolute; left: 0; bottom: 2px;
+  width: 100%; height: 3px; background: #D95F45; opacity: .3; border-radius: 2px;
+}
+.header-hint {
+  margin-top: 1.8rem; display: inline-flex; align-items: center; gap: .6rem;
+  font-size: 12.5px; color: var(--muted); background: var(--bg);
+  border: 1px solid rgba(0,0,0,.07); border-radius: 100px; padding: .45rem 1rem;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1100px; margin: 0 auto;
+  padding: 3rem 2.5rem 5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+/* ── SECTION DIVIDER ── */
+.section-divider {
+  margin: 2rem 0 1rem;
+  display: flex; align-items: center; gap: 1.4rem;
+}
+.section-divider-line {
+  flex: 1; height: 1px; background: rgba(0,0,0,.1);
+}
+.section-divider-content {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem;
+}
+.section-divider-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+}
+.section-divider-title {
+  font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 600;
+  letter-spacing: -.01em; color: var(--ink); white-space: nowrap;
+}
+.section-divider-sub {
+  font-size: 12px; color: var(--muted); font-style: italic; text-align: center;
+}
+
+/* ── CARD (commun aux deux sections) ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: box-shadow .25s, transform .2s;
+  border: 1.5px solid rgba(0,0,0,.04);
+}
+.card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.card.open {
+  transform: none;
+  border-color: var(--c-mid);
+  box-shadow: var(--shadow-hover), 0 0 0 3px var(--c-light);
+}
+
+/* ── TRIGGER ── */
+.trigger {
+  width: 100%; display: flex; align-items: center; gap: 1rem;
+  padding: 1.3rem 1.8rem; background: none; border: none;
+  cursor: pointer; text-align: left; transition: background .15s;
+}
+.trigger:hover { background: rgba(0,0,0,.02); }
+.card.open .trigger { background: var(--c-soft); }
+
+/* Chip numéro (7 domaines) */
+.chip-num {
+  width: 38px; height: 38px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+  flex-shrink: 0;
+  background: var(--c-light); color: var(--c);
+  transition: background .2s, color .2s;
+}
+.card.open .chip-num { background: var(--c); color: #fff; }
+
+/* Chip emoji (Bloom/SAMR) */
+.chip-emoji {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+  background: var(--c-light);
+  transition: background .2s;
+}
+.card.open .chip-emoji { background: var(--c-mid); }
+
+.card-title {
+  font-family: 'Fraunces', serif; font-size: 1.12rem;
+  font-weight: 600; letter-spacing: -.01em; color: var(--ink); flex: 1;
+}
+.card.open .card-title { color: var(--c); }
+
+.card-subtitle {
+  font-size: 11.5px; color: var(--muted); font-weight: 400;
+  font-style: italic; margin-top: 2px;
+}
+.title-wrap { flex: 1; display: flex; flex-direction: column; }
+
+.samr-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 500;
+  padding: 4px 11px; border-radius: 100px; white-space: nowrap; letter-spacing: .04em;
+  background: var(--c-light); color: var(--c); border: 1px solid var(--c-mid);
+}
+
+.chevron {
+  width: 18px; height: 18px; flex-shrink: 0; color: var(--muted);
+  transition: transform .35s cubic-bezier(.4,0,.2,1), color .2s;
+}
+.card.open .chevron { transform: rotate(180deg); color: var(--c); }
+
+/* ── PANEL ── */
+.panel {
+  max-height: 0; overflow: hidden;
+  transition: max-height .55s cubic-bezier(.4,0,.2,1);
+}
+.card.open .panel { max-height: 3200px; }
+.panel-sep { border-top: 2px solid var(--c-mid); }
+
+/* ── ALERT STRIP (7 domaines) ── */
+.alert {
+  padding: .85rem 1.8rem;
+  font-size: 12.5px; line-height: 1.6;
+  display: flex; align-items: baseline; gap: .75rem;
+  border-bottom: 1px solid var(--c-mid);
+  background: var(--c-light);
+}
+.alert-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;
+  background: var(--c-mid); color: var(--c);
+}
+.alert-text { color: var(--ink2); }
+.alert-text strong { color: var(--c); font-weight: 600; }
+
+/* ── SECTION EN PRATIQUE ── */
+#pratique { --c: #2D6A4F; --c-light: #EAF5EF; --c-mid: #B7DFC9; --c-soft: #F4FAF7; }
+
+.pratique-section {
+  margin-bottom: 2.5rem;
+}
+.pratique-divider {
+  display: flex; align-items: center; gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+.pratique-divider-line { flex: 1; height: 1px; background: rgba(0,0,0,.1); }
+.pratique-divider-content { text-align: center; }
+.pratique-divider-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 4px;
+}
+.pratique-divider-title {
+  font-family: 'Fraunces', serif; font-size: 1.45rem;
+  font-weight: 600; color: var(--ink); letter-spacing: -.02em;
+}
+
+.pratique-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.pratique-card-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.6rem;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  background: #2D6A4F; 
+}
+.pratique-card-title {
+  font-family: 'Fraunces', serif; font-size: 1.05rem;
+  font-weight: 600; color: #fff; flex: 1;
+}
+.pratique-card-sub {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.65);
+}
+.pratique-chip {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; background: rgba(255,255,255,.15); flex-shrink: 0;
+}
+.pratique-iframe-wrap {
+  padding: 0;
+  background: #f8f8f8;
+}
+.pratique-iframe-wrap iframe {
+  display: block; width: 100%; height: 560px; border: none;
+}
+.pgrid {
+  display: grid; grid-template-columns: 1.15fr 1fr .85fr; gap: 0;
+}
+.pcol { padding: 1.6rem 1.8rem; }
+.pcol + .pcol { border-left: 1px solid var(--c-mid); }
+
+.pcol-head {
+  font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+  letter-spacing: .22em; text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 6px;
+  color: var(--c);
+}
+.pcol-head::before {
+  content: ''; width: 16px; height: 2px; border-radius: 2px;
+  background: var(--c); flex-shrink: 0;
+}
+
+/* Bulles exemples */
+.ex {
+  border-radius: var(--radius-md);
+  padding: 11px 13px; margin-bottom: 9px;
+  font-size: 12px; line-height: 1.65; color: var(--ink2);
+  border: 1px solid transparent;
+}
+.ex-head {
+  font-size: 10.5px; font-weight: 600; margin-bottom: 5px;
+  display: flex; align-items: center; gap: 6px;
+}
+.ex-head::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.bad  { background: #FFF3F1; border-color: #F5C4BC; }
+.bad .ex-head { color: #B83020; }
+.bad .ex-head::before { background: #D94530; }
+.good { background: var(--c-light); border-color: var(--c-mid); }
+.good .ex-head { color: var(--c); }
+.good .ex-head::before { background: var(--c); }
+
+/* Bulles stratégie */
+.strat {
+  border-radius: var(--radius-md);
+  padding: 13px 14px; margin-bottom: 9px;
+  font-size: 12px; line-height: 1.7; color: var(--ink2);
+  background: var(--c-soft); border: 1.5px solid var(--c-mid);
+  position: relative;
+}
+.strat::before {
+  content: ''; position: absolute; left: 0; top: 14px; bottom: 14px;
+  width: 3px; border-radius: 0 3px 3px 0; background: var(--c); opacity: .6;
+}
+.strat-title {
+  font-family: 'Fraunces', serif; font-size: 13px; font-weight: 600;
+  color: var(--c); margin-bottom: 6px; letter-spacing: -.01em;
+}
+.strat em { font-style: italic; color: var(--ink); font-weight: 500; }
+
+/* Tags sources */
+.src {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  padding: 4px 9px; border-radius: 6px; margin: 3px 3px 3px 0;
+  background: var(--c-light); border: 1px solid var(--c-mid);
+  color: var(--c); line-height: 1.45;
+}
+
+/* ── INTRO BAND (Bloom/SAMR) ── */
+.intro-band {
+  padding: 1.2rem 1.8rem;
+  background: var(--c-light); border-bottom: 1px solid var(--c-mid);
+  font-size: 13px; color: var(--ink2); line-height: 1.65;
+  display: flex; gap: 1.2rem; align-items: baseline;
+}
+.intro-band strong { color: var(--c); font-weight: 600; }
+.intro-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: .12em; text-transform: uppercase;
+  background: var(--c-mid); color: var(--c);
+  padding: 3px 8px; border-radius: 5px; white-space: nowrap; flex-shrink: 0;
+}
+
+/* ── BLOOM PYRAMID ── */
+.bloom-viz {
+  padding: 1.8rem 2rem 1.4rem;
+  border-bottom: 1px solid var(--c-mid); background: var(--c-soft);
+}
+.bloom-label-top {
+  text-align: center; margin-bottom: 1.2rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--c);
+}
+.pyramid {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; max-width: 720px; margin: 0 auto;
+}
+.plevel { display: flex; align-items: center; width: 100%; }
+.plevel-bar {
+  border-radius: 10px; padding: 9px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex: 1;
+}
+.plevel-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  font-weight: 500; opacity: .6; width: 14px; flex-shrink: 0;
+}
+.plevel-name {
+  font-family: 'Fraunces', serif; font-size: 13.5px; font-weight: 600; flex: 1;
+}
+.plevel-verbs { font-size: 11px; color: rgba(0,0,0,.55); font-style: italic; text-align: right; }
+.plevel-example { font-size: 11px; color: rgba(0,0,0,.42); text-align: right; white-space: nowrap; }
+
+.b6 .plevel-bar { background: #F3EFFE; width: 100%; }
+.b5 .plevel-bar { background: #EFF6FF; width: 91%; }
+.b4 .plevel-bar { background: #ECFDF5; width: 82%; }
+.b3 .plevel-bar { background: #FFFBEB; width: 73%; }
+.b2 .plevel-bar { background: #FFF7ED; width: 64%; }
+.b1 .plevel-bar { background: #FEF2F2; width: 55%; }
+.b6 .plevel-name, .b6 .plevel-num { color: #5B21B6; }
+.b5 .plevel-name, .b5 .plevel-num { color: #1D4ED8; }
+.b4 .plevel-name, .b4 .plevel-num { color: #065F46; }
+.b3 .plevel-name, .b3 .plevel-num { color: #92400E; }
+.b2 .plevel-name, .b2 .plevel-num { color: #C2410C; }
+.b1 .plevel-name, .b1 .plevel-num { color: #991B1B; }
+
+.pyramid-legend {
+  display: flex; justify-content: space-between;
+  margin-top: 1rem; max-width: 720px; margin-left: auto; margin-right: auto;
+}
+.pyramid-legend span {
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+
+/* Bloom grid */
+.bloom-grid { display: grid; grid-template-columns: 1fr; }
+.bloom-col { padding: 1.6rem 1.8rem; }
+.bcol-head {
+  font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--c); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 6px;
+}
+.bcol-head::before {
+  content: ''; width: 16px; height: 2px; border-radius: 2px;
+  background: var(--c); flex-shrink: 0;
+}
+.bitem {
+  border-radius: var(--radius-md);
+  padding: 11px 14px; margin-bottom: 8px;
+  font-size: 12px; line-height: 1.65; color: var(--ink2);
+}
+.bitem-title {
+  font-family: 'Fraunces', serif; font-size: 13px; font-weight: 600;
+  color: var(--c); margin-bottom: 5px; letter-spacing: -.01em;
+}
+.bitem.filled { background: var(--c-light); border: 1px solid var(--c-mid); }
+
+/* ── SAMR STAIRCASE ── */
+.samr-viz {
+  padding: 1.8rem 2rem 1.4rem;
+  border-bottom: 1px solid var(--c-mid); background: var(--c-soft);
+}
+.samr-label-top {
+  text-align: center; margin-bottom: 1.4rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--c);
+}
+.staircase {
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: 6px; max-width: 820px; margin: 0 auto;
+}
+.stair {
+  flex: 1; border-radius: 12px 12px 8px 8px;
+  padding: 14px 12px 12px;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; transition: transform .2s;
+}
+.stair:hover { transform: translateY(-4px); }
+.stair-icon { font-size: 22px; margin-bottom: 8px; }
+.stair-zone {
+  font-family: 'JetBrains Mono', monospace; font-size: 8px;
+  letter-spacing: .12em; text-transform: uppercase; opacity: .65; margin-bottom: 4px;
+}
+.stair-name {
+  font-family: 'Fraunces', serif; font-size: 14px; font-weight: 700;
+  margin-bottom: 6px;
+}
+.stair-q { font-size: 11px; line-height: 1.5; opacity: .75; font-style: italic; }
+.stair-s { min-height: 130px; background: #FEF9E7; color: #78350F; border: 1.5px solid #FDE68A; }
+.stair-a { min-height: 160px; background: #FFF7ED; color: #C2410C; border: 1.5px solid #FDBA74; }
+.stair-m { min-height: 190px; background: #F0FDF4; color: #166534; border: 1.5px solid #86EFAC; }
+.stair-r { min-height: 230px; background: #EFF6FF; color: #1E40AF; border: 1.5px solid #93C5FD; }
+.samr-arrow { font-size: 20px; color: var(--c); opacity: .3; align-self: center; flex-shrink: 0; }
+
+.samr-zones {
+  display: flex; max-width: 820px; margin: .8rem auto 0; gap: 6px;
+}
+.zone-label {
+  flex: 1; text-align: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+  letter-spacing: .1em; text-transform: uppercase; padding: 5px; border-radius: 6px;
+}
+.zone-label.sub { background: #FEF3C7; color: #92400E; }
+.zone-label.trans { background: #DBEAFE; color: #1E40AF; }
+
+/* SAMR grid 4 cols */
+.samr-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; }
+.samr-col { padding: 1.4rem 1.5rem; }
+.samr-col + .samr-col { border-left: 1px solid var(--c-mid); }
+.scol-head {
+  font-family: 'JetBrains Mono', monospace; font-size: 8px;
+  letter-spacing: .18em; text-transform: uppercase; margin-bottom: .8rem;
+  display: flex; align-items: center; gap: 5px;
+}
+.scol-head::before { content: ''; width: 12px; height: 2px; border-radius: 2px; flex-shrink: 0; }
+.samr-col.cs .scol-head { color: #78350F; } .samr-col.cs .scol-head::before { background: #78350F; }
+.samr-col.ca .scol-head { color: #C2410C; } .samr-col.ca .scol-head::before { background: #C2410C; }
+.samr-col.cm .scol-head { color: #166534; } .samr-col.cm .scol-head::before { background: #166534; }
+.samr-col.cr .scol-head { color: #1E40AF; } .samr-col.cr .scol-head::before { background: #1E40AF; }
+.sitem {
+  font-size: 11.5px; line-height: 1.6; color: var(--ink2);
+  border-radius: 9px; padding: 9px 11px; margin-bottom: 7px; border: 1px solid transparent;
+}
+.samr-col.cs .sitem { background: #FEF9E7; border-color: #FDE68A; }
+.samr-col.ca .sitem { background: #FFF7ED; border-color: #FDBA74; }
+.samr-col.cm .sitem { background: #F0FDF4; border-color: #86EFAC; }
+.samr-col.cr .sitem { background: #EFF6FF; border-color: #93C5FD; }
+.sitem em { font-style: italic; }
+
+/* ── SECTION PIX ── */
+#pix { --c: #1A5276; --c-light: #EAF2F8; --c-mid: #AED6F1; --c-soft: #F4F9FC; }
+
+.pix-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+}
+.pix-col { padding: 1.6rem 1.8rem; }
+.pix-col + .pix-col { border-left: 1px solid var(--c-mid); }
+.pix-col-full { padding: 1.6rem 1.8rem; border-top: 1px solid var(--c-mid); }
+
+.pix-domain {
+  border-radius: var(--radius-md);
+  padding: 12px 14px; margin-bottom: 9px;
+  font-size: 12px; line-height: 1.65; color: var(--ink2);
+  background: var(--c-soft); border: 1.5px solid var(--c-mid);
+  position: relative;
+}
+.pix-domain::before {
+  content: ''; position: absolute; left: 0; top: 12px; bottom: 12px;
+  width: 3px; border-radius: 0 3px 3px 0; background: var(--c); opacity: .5;
+}
+.pix-domain-title {
+  font-family: 'Fraunces', serif; font-size: 13px; font-weight: 600;
+  color: var(--c); margin-bottom: 5px;
+}
+.pix-ref {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+  padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; margin-right: 5px;
+  background: var(--c-light); color: var(--c); border: 1px solid var(--c-mid);
+  letter-spacing: .04em;
+}
+.pix-lv {
+  border-radius: var(--radius-md);
+  padding: 11px 13px; margin-bottom: 9px;
+  font-size: 12px; line-height: 1.65; color: var(--ink2);
+  background: var(--c-light); border: 1px solid var(--c-mid);
+}
+.pix-lv-title {
+  font-size: 11px; font-weight: 600; color: var(--c);
+  margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); color: rgba(255,255,255,.35);
+  padding: 1.6rem 5rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.footer-name {
+  font-family: 'Fraunces', serif; font-size: 14px;
+  font-weight: 300; color: rgba(255,255,255,.6); font-style: italic;
+}
+.footer-ai { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .08em; }
+
+@media (max-width: 820px) {
+  header { padding: 2.5rem 1.5rem 2rem; }
+  main { padding: 2rem 1rem 4rem; }
+  .pgrid, .samr-grid { grid-template-columns: 1fr; }
+  .pcol + .pcol, .samr-col + .samr-col { border-left: none; border-top: 1px solid var(--c-mid); }
+  .samr-tag { display: none; }
+  .staircase { flex-direction: column; align-items: stretch; }
+  .stair { min-height: unset !important; flex-direction: row; align-items: center; border-radius: 10px; padding: 12px 16px; text-align: left; }
+  .stair-icon { margin-bottom: 0; margin-right: 10px; }
+  .samr-arrow { display: none; }
+  .samr-zones { flex-direction: column; }
+  footer { flex-direction: column; padding: 1.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-blobs">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div>
+    <div class="blob blob-3"></div><div class="blob blob-4"></div>
+  </div>
+  <div class="eyebrow">Ce que dit la recherche en éducation</div>
+  <h1>Le numérique éducatif<br>en cours <span class="hi">d'anglais</span></h1>
+  <div class="header-hint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Cliquer sur chaque section pour afficher les détails
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     EN PRATIQUE
+══════════════════════════════════════ -->
+<div class="pratique-section">
+  <div class="pratique-divider">
+    <div class="pratique-divider-line"></div>
+    <div class="pratique-divider-content">
+      <div class="pratique-divider-label">Activité collaborative</div>
+      <div class="pratique-divider-title">En pratique</div>
+    </div>
+    <div class="pratique-divider-line"></div>
+  </div>
+
+  <div class="card" id="pratique" style="--c:#2D6A4F;--c-light:#EAF5EF;--c-mid:#B7DFC9;--c-soft:#F4FAF7;">
+    <button class="trigger" onclick="toggle('pratique')">
+      <span class="chip-emoji">📋</span>
+      <span class="title-wrap">
+        <span class="card-title">Cartographie de vos pratiques numériques</span>
+        <span class="card-subtitle">Digipad collaboratif — complétez votre capsule</span>
+      </span>
+      <span class="samr-tag">Activité collaborative</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="panel">
+      <div class="pratique-iframe-wrap">
+        <iframe src="https://digipad.app/p/1623170/ff29517acec658" frameborder="0" width="100%" height="560"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="pratique2" style="--c:#2D6A4F;--c-light:#EAF5EF;--c-mid:#B7DFC9;--c-soft:#F4FAF7;">
+    <button class="trigger" onclick="toggle('pratique2')">
+      <span class="chip-emoji">⚡</span>
+      <span class="title-wrap">
+        <span class="card-title">Quiz — numérique et apprentissage</span>
+        <span class="card-subtitle">Digistorm — répondez en direct</span>
+      </span>
+      <span class="samr-tag">Évaluation formative</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="panel">
+      <div class="pratique-iframe-wrap">
+        <iframe src="https://digistorm.app/p/6926350" frameborder="0" width="100%" height="560"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     8 COMPÉTENCES
+══════════════════════════════════════ -->
+<div class="section-divider">
+  <div class="section-divider-line"></div>
+  <div class="section-divider-content">
+    <div class="section-divider-label">Numérique éducatif</div>
+    <div class="section-divider-title">Compétences langagières</div>
+    <div class="section-divider-sub">Huit domaines — usages illusoires, usages efficaces, stratégies élèves et sources</div>
+  </div>
+  <div class="section-divider-line"></div>
+</div>
+
+<!-- 01 CO -->
+<div class="card" id="s1">
+  <button class="trigger" onclick="toggle('s1')">
+    <span class="chip-num">01</span>
+    <span class="card-title">Compréhension de l'oral</span>
+    <span class="samr-tag">Modification</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>« Écoutez et répondez aux questions. » Les questions arrivent après l'écoute complète, sans guidage. L'élève faible est perdu dès le début. L'outil ne change rien au problème.</div>
+        <div class="ex good"><div class="ex-head">Usage efficace — LearningApps (insertion vidéo)</div>L'enseignant intègre la vidéo directement dans LearningApps et place une question <em>avant</em> chaque segment. L'élève sait quoi chercher avant d'écouter. Toutes les questions sont visibles : l'élève voit l'ensemble du parcours, peut s'auto-évaluer en fin d'activité et recommencer s'il le souhaite. C'est la conception du découpage par l'enseignant qui produit l'effet — pas l'outil.</div>
+        <div class="ex good"><div class="ex-head">Différenciation intégrée</div>Deux niveaux de questions sur le même document sonore (A2 / B1) : repérer un mot vs inférer une intention. Bilan de fin de parcours visible par l'élève pour s'auto-évaluer. Possibilité de refaire autant de fois que nécessaire, sans pression de classement.</div>
+        <div class="ex good"><div class="ex-head">Version évaluation formative — Digistorm</div>Plus complexe à mettre en œuvre : nécessite un découpage préalable de la vidéo par l'enseignant et un hébergement sur un cloud (ex. Nuage sur Apps Édu). En contrepartie, Digistorm permet un retour collectif précis sur les difficultés et réussites de la classe — l'enseignant voit en temps réel ce qui a été compris ou non, et peut organiser une remédiation ciblée avant de passer à la suite.</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">Stratégie transférable</div>Écouter avec un objectif précis. Segmenter soi-même un document. <em>L'élève ne subit plus le flux sonore : il le pilote.</em> Dimension métacognitive documentée.</div>
+        <div class="strat"><div class="strat-title">Position = fonction pédagogique</div>Question <em>avant</em> → guidage de l'attention.<br>Question <em>après</em> → évaluation de la compréhension.<br><br>C'est la position de la question, pas l'outil, qui change tout.</div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">Roussel, Cnesco 2020</span>
+        <span class="src">Expérimentation Besançon — 232 élèves, Canopé</span>
+        <span class="src">Sweller, 1988 — charge cognitive</span>
+        <span class="src">Vandergrift & Goh, 2012 — métacognition CO</span>
+        <span class="src">Ac. Toulouse — LV numériques</span>
+        <span class="src">Perrenoud, 1998 — différenciation</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 02 CE -->
+<div class="card" id="s2">
+  <button class="trigger" onclick="toggle('s2')">
+    <span class="chip-num">02</span>
+    <span class="card-title">Compréhension de l'écrit</span>
+    <span class="samr-tag">Modification</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>L'élève lit un texte en ligne et répond à des questions de compréhension sur Quizinière — les mêmes qu'on poserait sur papier. Aucune interaction avec le texte, aucune stratégie de lecture mobilisée. L'écran remplace la feuille, rien de plus.</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>Traduction automatique du texte inconnu avant même de lire. L'outil court-circuite l'effort de compréhension. L'élève accède à la réponse sans passer par le processus.</div>
+        <div class="ex good"><div class="ex-head">Annotation collaborative — Digipad ou Digidoc</div>Chaque élève annote un passage différent du même texte (un point de vocabulaire, un indice de genre, une implicite culturelle). La mise en commun construit une lecture plus riche que la lecture individuelle seule.</div>
+        <div class="ex good"><div class="ex-head">Lecture en entonnoir — La Quizinière</div>Trois niveaux de questions progressifs sur le même texte : repérage littéral → inférence → prise de position. Chaque niveau n'est accessible qu'après le précédent. L'élève ne peut pas sauter les étapes.</div>
+        <div class="ex good"><div class="ex-head">Différenciation par l'aide</div>Le texte est identique pour tous. Les aides (glossaire, notes culturelles, questions intermédiaires) sont différenciées par niveau. L'élève B2 travaille sans aide ; l'élève A2 a des balises. Même texte, même exigence finale, parcours différents.</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">Lecture active vs lecture passive</div>Lire pour répondre à une question posée avant la lecture active l'attention. <em>L'élève qui sait ce qu'il cherche lit différemment de celui qui attend de voir ce qui va être demandé.</em></div>
+        <div class="strat"><div class="strat-title">Inférence et contextualisation</div>La compréhension écrite en LV exige d'inférer à partir d'indices lexicaux, syntaxiques et culturels. Le numérique peut outiller cette démarche — hyperliens vers des ressources culturelles, annotations visibles, corpus de comparaison — à condition que l'élève reste acteur de l'inférence.</div>
+        <div class="strat"><div class="strat-title">Stratégie transférable</div>Identifier les indices avant de lire (titre, chapeau, images, format). Formuler une hypothèse de sens. Valider ou corriger en lisant. <em>Ce sont des stratégies de lecteur expert — le numérique peut les rendre visibles et entraînables.</em></div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">Grabe, 2009 — Reading in a Second Language</span>
+        <span class="src">Alderson, 2000 — Assessing Reading, Cambridge</span>
+        <span class="src">Cnesco 2016 — Lire et comprendre</span>
+        <span class="src">Goigoux & Cèbe, 2013 — Lectorino</span>
+        <span class="src">Marzano, 2004 — inférence et compréhension</span>
+        <span class="src">Perrenoud, 1998 — différenciation intégrée</span>
+        <span class="src">Canopé — lecture numérique LV</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 03 LEXIQUE -->
+<div class="card" id="s3">
+  <button class="trigger" onclick="toggle('s3')">
+    <span class="chip-num">03</span>
+    <span class="card-title">Acquisition lexicale</span>
+    <span class="samr-tag">Redéfinition</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>« Faites votre liste de vocabulaire sur Digiflashcards. » Sans consigne sur le format ni réutilisation prévue : l'élève copie le manuel. Identique à un carnet papier, en moins rapide.</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>LearningApps hors séquence, sur des mots décontextualisés. Mémorisation mécanique ≠ acquisition lexicale.</div>
+        <div class="ex good"><div class="ex-head">Usage efficace</div>Après lecture d'un texte, l'élève sélectionne lui-même 5 mots et crée ses cartes avec une phrase-exemple de son cru. Critère : montrer qu'on a compris le sens en contexte, pas juste traduit.</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">Effet de génération</div>Créer sa propre représentation d'un mot produit un encodage plus profond que le consulter. <em>L'élève auteur mémorise mieux que l'élève consommateur de listes toutes faites.</em></div>
+        <div class="strat"><div class="strat-title">Récupération active</div>Se tester consolide bien davantage que relire. Digiflashcards génère automatiquement QCM et réponse ouverte à partir des cartes créées par l'élève.</div>
+        <div class="strat"><div class="strat-title">Plus-value phonologique — non négligeable</div>Les cartes papier restent efficaces pour mémoriser, mais elles ne proposent pas de modèle sonore. Digiflashcards comme LearningApps permettent d'intégrer l'audio directement : l'élève associe graphie et prononciation dès la phase de mémorisation. <em>En langue étrangère, apprendre un mot sans entendre sa forme phonologique, c'est apprendre un objet à moitié.</em> C'est une des rares plus-values du numérique sans équivalent papier direct.</div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">ReCALL Cambridge 2021 — 34 études</span>
+        <span class="src">Slamecka & Graf, 1978 — effet de génération</span>
+        <span class="src">Roediger & Karpicke, 2006 — récupération active</span>
+        <span class="src">Cepeda et al. 2006 — espacement</span>
+        <span class="src">Cnesco 2020 cit. Chun 2006</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 04 ECRIT -->
+<div class="card" id="s4">
+  <button class="trigger" onclick="toggle('s4')">
+    <span class="chip-num">04</span>
+    <span class="card-title">Production écrite collaborative</span>
+    <span class="samr-tag">Redéfinition</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Le piège du poster</div>« Faites votre poster sur Digipad. » Pas d'objectif linguistique, pas de critère. L'élève passe 45 min à choisir des images. Activisme numérique sans apprentissage.</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>Co-rédaction sur Digidoc sans consigne structurée. Un élève écrit, les autres regardent. La collaboration n'est pas un effet automatique du partage d'écran.</div>
+        <div class="ex good"><div class="ex-head">Digidoc — atelier de rédaction</div>Section assignée + rôle précis. L'enseignant laisse un commentaire ciblé sur un seul point langagier. L'élève révise. L'historique trace le progrès.</div>
+        <div class="ex good"><div class="ex-head">Digipad — synthèse multimodale</div>3 phrases + 1 image + 1 lien justifié. Lecture croisée avec grille de réaction courte (agree / disagree / add an idea).</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">Auto-régulation langagière</div>Distinguer brouillon et version révisée. Corriger le texte d'un pair développe une distance métalinguistique sur sa propre écriture.</div>
+        <div class="strat"><div class="strat-title">Feedback ciblé sur 1 point</div><em>Corriger 1 point &gt; tout corriger.</em> La correction exhaustive sature l'attention sans produire de révision réelle.</div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">ALSIC vol. 24, 2021</span>
+        <span class="src">TESL-EJ — 21 études — g = 0,56</span>
+        <span class="src">Storch, 2011 — Language Teaching Research</span>
+        <span class="src">Ferris, 2002 — feedback ciblé vs exhaustif</span>
+        <span class="src">Cnesco 2020 — révisions et métacognition</span>
+        <span class="src">Canopé — co-écriture numérique</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 05 ORAL -->
+<div class="card" id="s5">
+  <button class="trigger" onclick="toggle('s5')">
+    <span class="chip-num">05</span>
+    <span class="card-title">Production orale</span>
+    <span class="samr-tag">Redéfinition si feedback</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="alert">
+      <span class="alert-badge">Distinction critique</span>
+      <span class="alert-text"><strong>Confiance ≠ Compétence.</strong> Un élève qui se réenregistre sans retour consolide ses erreurs avec plus de fluidité. C'est le feedback de l'enseignant qui produit la progression — pas l'activité.</span>
+    </div>
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>« Enregistrez-vous pour décrire l'image. » Sans critères, sans retour. La confiance peut augmenter. La compétence, non.</div>
+        <div class="ex bad"><div class="ex-head">Le piège de la forme numérique</div>« Faites une vidéo / un podcast. » La forme est valorisée. Le contenu langagier n'est ni ciblé ni évalué.</div>
+        <div class="ex good"><div class="ex-head">Étape 1 — prise de confiance</div>Consigne avec critères explicites. L'élève s'enregistre, écoute, peut recommencer. Pas de pression publique.</div>
+        <div class="ex good"><div class="ex-head">Étape 2 — compétence (indispensable)</div>Commentaire audio sur un seul point : « You said <em>he go</em> three times — listen at 0:12 and correct it. » L'élève soumet une version corrigée. Sans cette étape, l'outil ne vaut rien.</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">Deux niveaux à distinguer</div><em>Confiance</em> — se réenregistrer sans pression. Nécessaire, insuffisant.<br><br><em>Compétence</em> — phonologie, syntaxe, lexique. Exige un retour formatif explicite, ciblé, répété dans le temps.</div>
+        <div class="strat"><div class="strat-title">Auto-régulation</div>S'écouter avec des critères. Identifier une erreur récurrente. La corriger intentionnellement au prochain enregistrement.</div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">Hattie & Timperley, 2007 — d = 0,73</span>
+        <span class="src">Lyster & Ranta, 1997 — feedback correctif L2</span>
+        <span class="src">Lyster & Saito, 2010 — méta-analyse 15 études</span>
+        <span class="src">Mackey & Goo, 2007 — interaction et feedback</span>
+        <span class="src">Ferris, 2002 — 1 point ciblé</span>
+        <span class="src">Canopé — dédramatisation de l'oral</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 06 EVAL -->
+<div class="card" id="s6">
+  <button class="trigger" onclick="toggle('s6')">
+    <span class="chip-num">06</span>
+    <span class="card-title">Évaluation formative</span>
+    <span class="samr-tag">Augmentation → Modification</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>Digistorm utilisé pour « vérifier si les élèves ont compris » sans que les résultats changent quoi que ce soit ensuite. Les données sont collectées. Rien ne régule.</div>
+        <div class="ex bad"><div class="ex-head">Usage illusoire</div>La Quizinière utilisée comme devoir noté. Elle perd sa fonction formative. L'erreur devient risque, pas information.</div>
+        <div class="ex good"><div class="ex-head">Digistorm en ouverture de séance</div>3 items de révision. 60 % ratent le prétérit → l'enseignant reprend avant d'avancer. La donnée pilote la séance. Ce n'est pas un contrôle : c'est un diagnostic.</div>
+        <div class="ex good"><div class="ex-head">Exit ticket en anglais</div>« What did you understand today? / What is still unclear? » Anonyme. Double bénéfice : production écrite courte + régulation pédagogique.</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">L'erreur comme information</div>Utiliser l'erreur comme information, pas comme sanction. <em>Apprendre à se situer et à nommer ce qu'on ne sait pas encore.</em></div>
+        <div class="strat"><div class="strat-title">Différenciation par les données</div>La Quizinière différenciée : deux niveaux. L'enseignant consulte les résultats par élève et constitue des groupes de besoins. La différenciation n'est plus intuitive.</div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">Black & Wiliam, 1998 — d = 0,7</span>
+        <span class="src">Hattie & Timperley, 2007</span>
+        <span class="src">Zeng et al., BJET 2024</span>
+        <span class="src">Fisher & Frey, 2004 — exit ticket</span>
+        <span class="src">Perrenoud, 1998 — régulation par l'erreur</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 07 GAMIFICATION -->
+<div class="card" id="s7">
+  <button class="trigger" onclick="toggle('s7')">
+    <span class="chip-num">07</span>
+    <span class="card-title">Ludification / Gamification</span>
+    <span class="samr-tag">Modification → Redéfinition</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="alert">
+      <span class="alert-badge">Distinction critique</span>
+      <span class="alert-text"><strong>Pointsification ≠ Gamification.</strong> Ajouter des points à une tâche sans la transformer ne produit aucun effet durable. Ce qui fonctionne : défi + progression visible + feedback immédiat + enjeu narratif ou collaboratif.</span>
+    </div>
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Pointsification</div>Classement individuel public → compétition anxiogène pour les élèves faibles. Le classement révèle qui est le meilleur, il ne fait pas progresser les autres.</div>
+        <div class="ex good"><div class="ex-head">Quiz sans classement</div>Digistorm en ouverture, 5 min, résultats collectifs projetés. L'enjeu : battre le score de la classe la semaine dernière, pas ses camarades.</div>
+        <div class="ex good"><div class="ex-head">Progression par niveaux</div>LearningApps A1→B1. L'élève voit sa progression, peut recommencer sans pénalité. L'erreur déclenche un nouvel essai.</div>
+        <div class="ex good"><div class="ex-head">Scénario narratif</div>Mission fictive (enquête, escape game textuel) : chaque activité langagière débloque la suite. La langue est un outil, pas un exercice scolaire.</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">Du devoir-faire au vouloir-faire</div><em>L'élève agit parce qu'il veut résoudre le défi</em>, pas parce qu'il est obligé. Ce basculement exige un enjeu réel, pas seulement des points.</div>
+        <div class="strat"><div class="strat-title">Ce qui fonctionne</div><em>Efficace :</em> défi formulé, progression visible, feedback immédiat, compétition collaborative équipe vs équipe.<br><br><em>Contre-productif :</em> classement individuel public, badges sans signification.</div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">Sailer & Homner, 2019 — g = 0,49</span>
+        <span class="src">Zhang & Hasim, 2023 — 40 études EFL/ESL</span>
+        <span class="src">Zeng et al., BJET 2024</span>
+        <span class="src">Kohnke & Moorhouse, 2022 — RELC</span>
+        <span class="src">Schmoll, 2018</span>
+        <span class="src">MDPI Sustainability, 2023 — g = 0,517</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 08 TELECOLLABORATION -->
+<div class="card" id="s8">
+  <button class="trigger" onclick="toggle('s8')">
+    <span class="chip-num">08</span>
+    <span class="card-title">Télécollaboration — interaction écrite, orale et médiation</span>
+    <span class="samr-tag">Redéfinition</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Exemples</div>
+        <div class="ex bad"><div class="ex-head">Échange de fichiers</div>Deux classes s'envoient des présentations. « It's nice. » Pas d'interaction, pas de besoin de comprendre. Ce n'est pas de la communication : c'est du partage de fichiers.</div>
+        <div class="ex bad"><div class="ex-head">Sans ingénierie préalable</div>Projet eTwinning sans information gap défini. L'enthousiasme ne produit pas d'apprentissage sans structure.</div>
+        <div class="ex good"><div class="ex-head">Information gap — eTwinning écrit</div>Les élèves décrivent un événement culturel local que la classe partenaire ne connaît pas. Anticiper les questions, expliquer, reformuler si incompris. La langue est un outil, pas un exercice.</div>
+        <div class="ex good"><div class="ex-head">Digipad bilingue partagé — médiation écrite</div>Réagir en anglais à 2 contributions de la classe partenaire avec une opinion justifiée. L'élève adapte son propos à un destinataire réel dont il ne connaît pas le niveau — c'est de la médiation, pas de la production scolaire.</div>
+        <div class="ex good"><div class="ex-head">Capsules vidéo asynchrones — Flip</div>Chaque élève enregistre une courte capsule vidéo en réponse à celle d'un pair de la classe partenaire. Plus faisable qu'une visio en direct : pas de contrainte horaire, pas de décalage technique. L'élève prépare, reformule, recommence si besoin — et répond à un vrai destinataire qui le regarde et l'écoute.</div>
+        <div class="ex good"><div class="ex-head">Sous-titrage ou légende — médiation multimodale</div>Sous-titrer une courte vidéo culturelle pour la classe partenaire (outil : Claquette ou Kapwing). La contrainte de format force la reformulation et la sélection — compétences de médiation CECRL 2018.</div>
+      </div>
+      <div class="pcol col-str">
+        <div class="pcol-head">Stratégie élève</div>
+        <div class="strat"><div class="strat-title">Médiation langagière (CECRL 2018)</div>Adapter, clarifier, reformuler pour un destinataire qui a besoin de comprendre quelque chose qu'il ne peut pas comprendre seul. <em>Ce sont des compétences que le manuel ne peut pas produire — elles exigent un vrai destinataire et un vrai enjeu.</em></div>
+        <div class="strat"><div class="strat-title">Condition sine qua non</div>Les deux enseignants co-conçoivent la tâche. <em>Le numérique ne crée pas l'authenticité — c'est la tâche qui la crée.</em></div>
+      </div>
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">O'Dowd, 2006 — Telecollaboration</span>
+        <span class="src">Lamy & Mangenot, 2013</span>
+        <span class="src">Pica, Kanagy & Falodun, 1993 — information gap</span>
+        <span class="src">O'Dowd & Ritter, 2006</span>
+        <span class="src">Ziegler, 2016 — CALL et interaction orale</span>
+        <span class="src">Lamy & Hampel, 2007 — online communication in language learning</span>
+        <span class="src">CECRL — volume complémentaire, 2018</span>
+        <span class="src">North & Piccardo, 2016 — médiation</span>
+        <span class="src">Canopé — visioconférence</span>
+        <span class="src">eTwinning — programme UE, 200 pays</span>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- 09 USAGES & MODÉRATION -->
+<div class="card" id="s9" style="--c:#4A5568;--c-light:#F0F1F4;--c-mid:#CBD5E0;--c-soft:#F7F8FA;">
+  <button class="trigger" onclick="toggle('s9')">
+    <span class="chip-num">09</span>
+    <span class="card-title">Usages en classe, hors classe — et modération</span>
+    <span class="samr-tag">Transversal</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+
+    <div class="intro-band">
+      <span class="intro-label">Principe</span>
+      <span>Le numérique ne produit pas les mêmes effets selon le moment où il intervient. Une tâche bien conçue hors classe libère du temps en classe pour ce que le numérique ne remplace pas : l'échange, le débat, la co-construction du sens.</span>
+    </div>
+
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">En classe</div>
+        <div class="strat"><div class="strat-title">Collaboration vs coopération</div>En coopération, chacun fait sa part séparément — les productions sont assemblées ensuite. En collaboration, les élèves pensent et construisent ensemble en temps réel. <em>Le numérique rend la collaboration visible à 30 : chaque contribution est traçable, personne ne peut se cacher derrière le groupe.</em></div>
+        <div class="strat"><div class="strat-title">Exemples de collaboration numérique</div>
+          — Digipad : chaque élève dépose une capsule, la classe réagit et trie collectivement.<br>
+          — Digidoc : co-rédaction avec sections assignées et commentaires croisés entre pairs.<br>
+          — Remue-méninges Digistorm : production collective d'idées projetée en direct, l'enseignant oriente sans imposer.<br>
+          — Annotation partagée d'un document : chaque élève relève un élément dans sa portion de texte, la synthèse émerge du groupe.<br>
+          — Galerie de productions sur Digipad : les élèves visitent les capsules des autres et laissent un retour structuré (une force, une question).
+        </div>
+        <div class="strat"><div class="strat-title">Esprit critique outillé</div>Confronter deux documents sur le même sujet, repérer les implicites d'une image, questionner une source — la mise en commun est immédiate et la divergence des réponses devient le point de départ du débat.</div>
+        <div class="strat"><div class="strat-title">Création multimodale</div>Produire un contenu qui combine texte, image, son pour un vrai destinataire. La langue est le vecteur, pas l'objet — et la contrainte de format force la sélection et la reformulation.</div>
+        <div class="note" style="font-size:11.5px;color:var(--ink2);font-style:italic;padding:.6rem .8rem;border-left:2px solid var(--c-mid);margin-top:.5rem;">Si la tâche peut être faite aussi bien seul à la maison, elle n'a pas sa place en classe.</div>
+      </div>
+
+      <div class="pcol col-str">
+        <div class="pcol-head">Hors classe</div>
+        <div class="strat"><div class="strat-title">Anticipation du cours suivant</div>L'élève arrive avec quelque chose à dire — pas à découvrir. Une écoute guidée, un repérage dans un document court, une question à laquelle il a déjà réfléchi : le temps de classe sert à exploiter, pas à démarrer.</div>
+        <div class="strat"><div class="strat-title">Mémorisation et entraînement</div>Révision de vocabulaire sur Digiflashcards selon un calendrier espacé, auto-entraînement sur LearningApps. Ce qui est répétitif et individuel se fait hors classe — ce qui exige les autres se fait en classe.</div>
+        <div class="strat"><div class="strat-title">Préparation d'un travail collectif</div>Chaque élève prépare sa contribution avant la séance — une recherche, une prise de position, une section d'un document partagé. Le temps de classe sert à confronter et à articuler, pas à démarrer de zéro.</div>
+        <div class="note" style="font-size:11.5px;color:var(--ink2);font-style:italic;padding:.6rem .8rem;border-left:2px solid var(--c-mid);margin-top:.5rem;">Hors classe, le numérique prend en charge ce qui est individuel, répétitif ou préparatoire. Il prépare la classe, il ne la remplace pas.</div>
+      </div>
+
+      <div class="pcol col-src">
+        <div class="pcol-head">Modération</div>
+        <div class="ex bad" style="margin-bottom:.8rem"><div class="ex-head">Sans modération</div>Sur un Digipad non modéré, tout ce qu'un élève publie est visible immédiatement par tous. Un commentaire inapproprié, un pseudo offensant — visible avant toute réaction possible.</div>
+        <div class="ex good"><div class="ex-head">Mode modération — Digipad</div>Les capsules sont soumises à validation. L'enseignant voit tout, publie ce qui est pertinent, supprime silencieusement le reste. C'est aussi un levier pédagogique : choisir quelles capsules projeter pour lancer la discussion.</div>
+        <div class="ex good"><div class="ex-head">Autres outils modérables</div>Le nuage de mots collaboratif et le remue-méninges (Digistorm) proposent également un mode modération. À activer systématiquement avec des élèves.</div>
+        <div class="strat" style="margin-top:.8rem"><div class="strat-title">Réflexe à avoir</div><em>Avant de lancer un outil collaboratif : qui voit quoi, quand, et qui peut supprimer ?</em></div>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SÉPARATEUR
+══════════════════════════════════════ -->
+<div class="section-divider">
+  <div class="section-divider-line"></div>
+  <div class="section-divider-content">
+    <div class="section-divider-label">Cadres théoriques</div>
+    <div class="section-divider-title">Modèles de référence en éducation</div>
+    <div class="section-divider-sub">Trois grilles de lecture que le numérique éducatif présuppose en permanence</div>
+  </div>
+  <div class="section-divider-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MOTIVATION
+══════════════════════════════════════ -->
+<div class="card" id="motiv">
+  <button class="trigger" onclick="toggle('motiv')">
+    <span class="chip-emoji">🔥</span>
+    <span class="title-wrap">
+      <span class="card-title">Motivation &amp; engagement</span>
+      <span class="card-subtitle">Deci &amp; Ryan, 1985 — Viau, 1994 — Wigfield &amp; Eccles, 2000</span>
+    </span>
+    <span class="samr-tag">Condition d'apprentissage</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+
+    <div class="intro-band">
+      <span class="intro-label">En un mot</span>
+      <span>La motivation n'est pas un prérequis qu'on attend — c'est une <strong>dynamique que la tâche peut déclencher ou éteindre</strong>. Le numérique seul ne motive pas. Ce qui motive, c'est la structure de la tâche : défi perçu, sentiment de compétence, utilité ressentie, autonomie réelle.</span>
+    </div>
+
+    <!-- GRILLE 3 COLONNES -->
+    <div class="pgrid">
+      <div class="pcol col-ex">
+        <div class="pcol-head">Théories clés</div>
+
+        <div class="strat">
+          <div class="strat-title">Théorie de l'autodétermination — Deci &amp; Ryan, 1985</div>
+          La motivation est un continuum : de l'<em>amotivation</em> à la <em>motivation intrinsèque</em>, en passant par des formes régulées de l'extérieur. Le numérique peut alimenter les trois besoins fondamentaux : <strong>compétence</strong> (feedback immédiat), <strong>autonomie</strong> (rythme, choix), <strong>appartenance</strong> (collaboration, destinataire réel). Si la tâche numérique ne nourrit aucun de ces trois besoins, elle ne produit pas de motivation durable.
+        </div>
+
+        <div class="strat">
+          <div class="strat-title">Dynamique motivationnelle — Viau, 1994</div>
+          Trois perceptions déterminent l'engagement de l'élève : <strong>la valeur de l'activité</strong> (à quoi ça sert ?), <strong>sa compétence à la réussir</strong> (est-ce que j'en suis capable ?), <strong>la contrôlabilité</strong> (est-ce que j'ai une prise sur ce que je fais ?). Une tâche numérique peut scorer à 0 sur les trois si elle est opaque, imposée et sans rétroaction. Elle peut scorer à 3 sur 3 si elle est contextualisée, progressive et laisse des marges de décision à l'élève.
+        </div>
+
+        <div class="strat">
+          <div class="strat-title">Modèle expectancy-value — Wigfield &amp; Eccles, 2000</div>
+          L'élève s'engage si deux conditions sont réunies : <em>attente de succès</em> (je pense pouvoir réussir) et <em>valeur perçue</em> (ça vaut la peine d'essayer). Le numérique gonflé de promesses sans ancrage dans le réel de l'élève échoue sur les deux tableaux.
+        </div>
+
+        <div class="strat">
+          <div class="strat-title">Engagement et flow — Csikszentmihalyi, 1990</div>
+          L'état de <em>flow</em> — absorption totale dans la tâche — se produit quand le niveau de défi est légèrement supérieur au niveau de compétence. Trop facile : ennui. Trop difficile : anxiété. Le numérique peut faciliter ce calibrage par la différenciation et la progression par niveaux, à condition que l'enseignant ait conçu la progression.
+        </div>
+      </div>
+
+      <div class="pcol col-str">
+        <div class="pcol-head">Implications pédagogiques</div>
+
+        <div class="strat">
+          <div class="strat-title">Ce qui déclenche l'engagement</div>
+          <em>Tâche à sens perçu</em> — l'élève comprend pourquoi il la fait.<br>
+          <em>Destinataire réel</em> — quelqu'un lit, écoute, répond.<br>
+          <em>Défi calibré</em> — ni trop simple, ni inaccessible.<br>
+          <em>Rétroaction formative</em> — l'erreur est traitable, pas définitive.<br>
+          <em>Marge d'autonomie</em> — choix de format, de sujet, de rythme.
+        </div>
+
+        <div class="strat">
+          <div class="strat-title">Ce qui éteint la motivation</div>
+          Tâche sans objectif annoncé.<br>
+          Classement public (compétition anxiogène).<br>
+          Feedback punitif ou absent.<br>
+          Numérique gadget : l'outil est la finalité, pas la langue.<br>
+          Surcharge cognitive sans étayage progressif.
+        </div>
+
+        <div class="strat">
+          <div class="strat-title">Lien avec le numérique éducatif</div>
+          <em>Un outil numérique ne motive pas par lui-même.</em> Ce qui motive, c'est la tâche conçue par l'enseignant. Un Kahoot peut produire de l'anxiété ou de l'enthousiasme selon la façon dont il est cadré. Mon-oral.net peut renforcer la confiance ou la détruire selon le feedback donné. Le numérique est un amplificateur — il amplifie ce qui est déjà dans la conception pédagogique.
+        </div>
+
+      </div>
+
+      <div class="pcol col-src">
+        <div class="pcol-head">Sources</div>
+        <span class="src">Deci &amp; Ryan, 1985 — Self-Determination Theory</span>
+        <span class="src">Deci &amp; Ryan, 2000 — Psychological Inquiry, 11(4)</span>
+        <span class="src">Viau, 1994 — La motivation en contexte scolaire, De Boeck</span>
+        <span class="src">Viau, 2009 — La motivation à apprendre en milieu scolaire</span>
+        <span class="src">Wigfield &amp; Eccles, 2000 — Contemporary Educational Psychology</span>
+        <span class="src">Csikszentmihalyi, 1990 — Flow, Harper &amp; Row</span>
+        <span class="src">Bandura, 1997 — Self-efficacy, Freeman</span>
+        <span class="src">Hattie, 2009 — Visible Learning — d = 0,92 (feedback)</span>
+        <span class="src">Sailer et al., 2017 — gamification &amp; motivation, Computers in Human Behavior</span>
+        <span class="src">Reeve, 2012 — autonomy-supportive teaching, Teaching and Teacher Education</span>
+        <span class="src">Cnesco, 2017 — Différenciation pédagogique</span>
+      </div>
+    </div>
+
+    <div class="alert" style="margin-top:1.2rem">
+      <span class="alert-badge">Point de vigilance</span>
+      <span class="alert-text"><strong>Motivation ≠ plaisir immédiat.</strong> Une tâche exigeante peut être motivante si l'élève perçoit sa valeur et croit en sa capacité à la réussir. Une tâche ludique peut être démotivante si elle est vide de sens. Ne pas confondre engagement apparent (activité, bruit, clics) et engagement cognitif réel.</span>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BLOOM
+══════════════════════════════════════ -->
+<div class="card" id="bloom">
+  <button class="trigger" onclick="toggle('bloom')">
+    <span class="chip-emoji">🧠</span>
+    <span class="title-wrap">
+      <span class="card-title">Taxonomie de Bloom</span>
+      <span class="card-subtitle">Bloom, 1956 — révisée Anderson & Krathwohl, 2001</span>
+    </span>
+    <span class="samr-tag">Niveaux cognitifs</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+
+    <div class="intro-band">
+      <span class="intro-label">En un mot</span>
+      <span>Bloom décrit <strong>6 niveaux d'exigence cognitive</strong>, du plus simple au plus complexe. Une tâche numérique ne vaut que si on sait à quel niveau elle fait travailler l'élève — et si ce niveau est adapté à l'objectif de la séance.</span>
+    </div>
+
+    <div class="bloom-viz">
+      <div class="bloom-label-top">↑ Plus exigeant cognitivement</div>
+      <div class="pyramid">
+        <div class="plevel b6"><div class="plevel-bar"><span class="plevel-num">6</span><span class="plevel-name">Créer</span><span class="plevel-verbs">concevoir, produire, construire</span><span class="plevel-example">→ écrire un podcast, créer un jeu de rôle</span></div></div>
+        <div class="plevel b5"><div class="plevel-bar"><span class="plevel-num">5</span><span class="plevel-name">Évaluer</span><span class="plevel-verbs">juger, défendre, critiquer</span><span class="plevel-example">→ commenter la production d'un pair</span></div></div>
+        <div class="plevel b4"><div class="plevel-bar"><span class="plevel-num">4</span><span class="plevel-name">Analyser</span><span class="plevel-verbs">comparer, distinguer, organiser</span><span class="plevel-example">→ annoter un document, catégoriser</span></div></div>
+        <div class="plevel b3"><div class="plevel-bar"><span class="plevel-num">3</span><span class="plevel-name">Appliquer</span><span class="plevel-verbs">utiliser, illustrer, résoudre</span><span class="plevel-example">→ réemployer un temps verbal en contexte</span></div></div>
+        <div class="plevel b2"><div class="plevel-bar"><span class="plevel-num">2</span><span class="plevel-name">Comprendre</span><span class="plevel-verbs">expliquer, résumer, reformuler</span><span class="plevel-example">→ paraphraser un document sonore</span></div></div>
+        <div class="plevel b1"><div class="plevel-bar"><span class="plevel-num">1</span><span class="plevel-name">Mémoriser</span><span class="plevel-verbs">répéter, lister, nommer</span><span class="plevel-example">→ quiz de vocabulaire fermé</span></div></div>
+      </div>
+      <div class="pyramid-legend">
+        <span>↓ Surface (connaissance déclarative)</span>
+        <span>↑ Profondeur (pensée critique)</span>
+      </div>
+    </div>
+
+    <div class="bloom-grid">
+      <div class="bloom-col">
+        <div class="bcol-head">Comment l'utiliser en cours</div>
+        <div class="bitem filled"><div class="bitem-title">Formuler ses objectifs avec le bon verbe</div>Au lieu de « travailler la CO », écrire : « L'élève sera capable d'<em>identifier</em> (N2) les arguments principaux. » Le niveau détermine la consigne, la tâche, l'évaluation.</div>
+        <div class="bitem filled"><div class="bitem-title">Éviter le piège du niveau 1 numérique</div>Un QCM sur LearningApps ne dépasse pas le niveau 1 si l'élève coche sans raisonner. C'est la consigne qui élève le niveau — pas l'outil.</div>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SAMR
+══════════════════════════════════════ -->
+<div class="card" id="samr">
+  <button class="trigger" onclick="toggle('samr')">
+    <span class="chip-emoji">🚀</span>
+    <span class="title-wrap">
+      <span class="card-title">Modèle SAMR</span>
+      <span class="card-subtitle">Puentedura, 2006</span>
+    </span>
+    <span class="samr-tag">Intégration du numérique</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+
+    <div class="intro-band">
+      <span class="intro-label">En un mot</span>
+      <span>SAMR décrit <strong>4 façons d'intégrer le numérique</strong>, de la simple substitution d'un outil papier à la redéfinition de tâches impossibles sans numérique. Le modèle ne dit pas qu'il faut toujours viser le haut — il dit qu'il faut <strong>savoir où on est</strong>.</span>
+    </div>
+
+    <div class="samr-viz">
+      <div class="samr-label-top">↑ Plus de transformation pédagogique</div>
+      <div class="staircase">
+        <div class="stair stair-s"><div class="stair-icon">📄</div><div class="stair-zone">Substitution</div><div class="stair-name">S</div><div class="stair-q">L'outil numérique remplace l'outil traditionnel.<br><em>Aucun changement fonctionnel.</em></div></div>
+        <div class="samr-arrow">→</div>
+        <div class="stair stair-a"><div class="stair-icon">✏️</div><div class="stair-zone">Augmentation</div><div class="stair-name">A</div><div class="stair-q">Remplacement avec amélioration fonctionnelle.<br><em>Feedback immédiat, correction auto.</em></div></div>
+        <div class="samr-arrow">→</div>
+        <div class="stair stair-m"><div class="stair-icon">🔧</div><div class="stair-zone">Modification</div><div class="stair-name">M</div><div class="stair-q">La tâche est significativement redessinée.<br><em>Collaboration, différenciation, multimodalité.</em></div></div>
+        <div class="samr-arrow">→</div>
+        <div class="stair stair-r"><div class="stair-icon">✨</div><div class="stair-zone">Redéfinition</div><div class="stair-name">R</div><div class="stair-q">Des tâches impossibles sans numérique deviennent possibles.<br><em>Télécollaboration, feedback audio asynchrone.</em></div></div>
+      </div>
+      <div class="samr-zones">
+        <div class="zone-label sub" style="flex:2">S · A — Zone d'amélioration</div>
+        <div class="zone-label trans" style="flex:2">M · R — Zone de transformation</div>
+      </div>
+    </div>
+
+    <div class="samr-grid">
+      <div class="samr-col cs">
+        <div class="scol-head">Substitution</div>
+        <div class="sitem">Traitement de texte à la place du cahier. Même tâche, même objectif.</div>
+        <div class="sitem">Présentation numérique à la place d'une affiche papier.</div>
+        <div class="sitem"><em>Pas inutile — parfois c'est suffisant et c'est honnête.</em></div>
+      </div>
+      <div class="samr-col ca">
+        <div class="scol-head">Augmentation</div>
+        <div class="sitem">Quiz avec correction automatique. Dictionnaire intégré.</div>
+        <div class="sitem">Enregistrement audio — réécoute possible, contrairement à l'oral en classe.</div>
+        <div class="sitem"><em>L'élève reçoit un retour qu'il n'aurait pas eu autrement.</em></div>
+      </div>
+      <div class="samr-col cm">
+        <div class="scol-head">Modification</div>
+        <div class="sitem">Deux niveaux de questions sur le même document sonore.</div>
+        <div class="sitem">Co-rédaction collaborative avec historique de versions.</div>
+        <div class="sitem"><em>La tâche inclut maintenant différenciation ou collaboration.</em></div>
+      </div>
+      <div class="samr-col cr">
+        <div class="scol-head">Redéfinition</div>
+        <div class="sitem">eTwinning : communication en anglais avec une vraie classe étrangère.</div>
+        <div class="sitem">Feedback audio asynchrone sur Mon-oral.net.</div>
+        <div class="sitem"><em>Cette tâche n'existait pas sans numérique.</em></div>
+      </div>
+    </div>
+
+    <div class="intro-band" style="border-top: 1px solid var(--c-mid); border-bottom: none;">
+      <span class="intro-label">⚠️ Attention</span>
+      <span>SAMR ne dit pas que <strong>R est toujours mieux que S</strong>. Un quiz de substitution bien conçu (Bloom N4) vaut mieux qu'une redéfinition creuse (Bloom N1). <em>Demandez-vous à la fois à quel niveau cognitif travaille l'élève ET ce que le numérique apporte réellement.</em></span>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PIX & COMPÉTENCES 21e SIÈCLE
+══════════════════════════════════════ -->
+<div class="section-divider">
+  <div class="section-divider-line"></div>
+  <div class="section-divider-content">
+    <div class="section-divider-label">Cadre institutionnel</div>
+    <div class="section-divider-title">PIX &amp; compétences du 21e siècle</div>
+    <div class="section-divider-sub">Ce que les textes officiels demandent — et ce que ça signifie vraiment pour le cours de langue</div>
+  </div>
+  <div class="section-divider-line"></div>
+</div>
+
+<div class="card" id="pix">
+  <button class="trigger" onclick="toggle('pix')">
+    <span class="chip-emoji">🏛️</span>
+    <span class="title-wrap">
+      <span class="card-title">PIX, CRCN et compétences du 21e siècle</span>
+      <span class="card-subtitle">BO 2019 · CRCN 2.0 (2022) · Cadre européen DigComp 2.2 (2022)</span>
+    </span>
+    <span class="samr-tag">Textes officiels</span>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="panel"><div class="panel-sep">
+
+    <div class="intro-band">
+      <span class="intro-label">Point de départ</span>
+      <span>PIX n'est pas une plateforme de quiz. C'est l'outil de certification du <strong>Cadre de Référence des Compétences Numériques (CRCN)</strong>, lui-même adossé au cadre européen <strong>DigComp 2.2</strong>. Ces compétences ne sont pas techniques : elles sont <em>informationnelles, communicationnelles, éthiques et créatives</em>. Le cours de langue est un espace naturel pour les travailler — à condition de le faire consciemment.</span>
+    </div>
+
+    <div class="pix-grid">
+
+      <!-- COL GAUCHE : les 5 domaines -->
+      <div class="pix-col">
+        <div class="pcol-head">Les 5 domaines CRCN</div>
+
+        <div class="pix-domain">
+          <div class="pix-domain-title">1 · Information et données</div>
+          Rechercher, évaluer, organiser des informations. En cours de langue : sélectionner une source anglophone fiable, croiser des points de vue, distinguer fait/opinion dans un article authentique.
+        </div>
+
+        <div class="pix-domain">
+          <div class="pix-domain-title">2 · Communication et collaboration</div>
+          Interagir, partager, collaborer en environnement numérique. En cours de langue : co-rédiger sur Digidoc, correspondre avec une classe étrangère (eTwinning), commenter le travail d'un pair avec des critères explicites.
+        </div>
+
+        <div class="pix-domain">
+          <div class="pix-domain-title">3 · Création de contenu numérique</div>
+          Produire, réutiliser, intégrer, respecter les droits. En cours de langue : créer un podcast, un document multimodal, adapter un contenu pour un destinataire réel. La langue est le vecteur de la création.
+        </div>
+
+        <div class="pix-domain">
+          <div class="pix-domain-title">4 · Protection et sécurité</div>
+          Données personnelles, santé numérique, environnement. En cours de langue : analyser des médias anglophones sur la vie privée, le cyberharcèlement, l'empreinte carbone du numérique — autant de thématiques LLCER/AMC.
+        </div>
+
+        <div class="pix-domain">
+          <div class="pix-domain-title">5 · Environnement numérique</div>
+          Résoudre des problèmes techniques, configurer, adapter ses usages. En cours de langue : autonomie dans l'utilisation des outils — pas une fin en soi, mais une condition pour que le travail langagier puisse avoir lieu.
+        </div>
+      </div>
+
+      <!-- COL DROITE : lecture didactique + textes -->
+      <div class="pix-col">
+        <div class="pcol-head">Lecture didactique — ce que ça change</div>
+
+        <div class="pix-lv">
+          <div class="pix-lv-title">Ce que les textes disent</div>
+          Le CRCN est obligatoire pour tous les élèves (BO du 3 juillet 2019). La certification PIX est intégrée au DNB et au BAC depuis 2021. Les enseignants de toutes disciplines sont concernés — pas seulement les professeurs de technologie ou d'informatique. Le cours de LV est explicitement cité dans les ressources Éduscol comme terrain de développement des compétences numériques.
+          <br><br>
+          <span class="pix-ref">BO n°27 du 4 juillet 2019</span>
+          <span class="pix-ref">Arrêté du 3 juillet 2019</span>
+          <span class="pix-ref">DigComp 2.2 — Commission européenne, 2022</span>
+          <span class="pix-ref">Éduscol — Numérique et LV</span>
+        </div>
+
+        <div class="pix-lv">
+          <div class="pix-lv-title">Compétences du 21e siècle — cadre P21</div>
+          Au-delà des textes français, le cadre international <em>Partnership for 21st Century Learning</em> (P21) identifie quatre compétences transversales : <strong>pensée critique, communication, collaboration, créativité</strong> (les 4C). Le cours de langue les travaille naturellement — à condition que la tâche numérique soit conçue pour ça et pas pour la forme.
+          <br><br>
+          <span class="pix-ref">Trilling &amp; Fadel, 2009</span>
+          <span class="pix-ref">P21 Framework, 2019</span>
+          <span class="pix-ref">OCDE — Compétences pour 2030</span>
+        </div>
+
+        <div class="pix-lv">
+          <div class="pix-lv-title">Le risque du PIX réduit à la certification</div>
+          Faire faire PIX aux élèves sans ancrage disciplinaire, c'est traiter la compétence numérique comme un savoir isolé. <em>La vraie intégration, c'est quand l'élève développe une compétence CRCN sans que ce soit l'objectif affiché de la séance</em> — parce qu'il est en train de faire du vrai travail langagier avec de vrais outils dans une vraie situation de communication.
+        </div>
+
+        <div class="pix-lv">
+          <div class="pix-lv-title">Ce que ça demande à l'enseignant de LV</div>
+          Identifier quelles compétences CRCN sont mobilisées dans ses tâches numériques habituelles. Ne pas en rajouter pour "cocher la case". Concevoir des tâches où la langue et le numérique sont co-constitutifs — où l'un ne va pas sans l'autre. C'est exactement ce que Bloom × SAMR permet de vérifier.
+        </div>
+      </div>
+    </div>
+
+    <!-- LIGNE PLEINE LARGEUR -->
+    <div class="pix-col-full">
+      <div class="alert">
+        <span class="alert-badge">Point de synthèse</span>
+        <span class="alert-text"><strong>PIX certifie, le cours de langue forme.</strong> Un élève qui a co-rédigé en anglais sur Digidoc avec des critères explicites, reçu un feedback ciblé et révisé son texte a développé des compétences CRCN 2 et 3 — sans avoir "fait PIX". C'est ça, l'intégration didactique : les compétences numériques émergent du travail disciplinaire, elles ne le précèdent pas.</span>
+      </div>
+    </div>
+
+    <div class="pix-col-full" style="border-top:none; padding-top:0;">
+      <div class="pcol-head" style="margin-bottom:.8rem">Sources et textes de référence</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="src">BO n°27, 4 juillet 2019 — CRCN obligatoire</span>
+        <span class="src">Arrêté du 3 juillet 2019 — certification PIX</span>
+        <span class="src">DigComp 2.2 — Commission européenne, 2022</span>
+        <span class="src">Éduscol — Développer les compétences numériques en LV</span>
+        <span class="src">P21 Framework for 21st Century Learning, 2019</span>
+        <span class="src">OCDE — Cadre d'apprentissage 2030</span>
+        <span class="src">Trilling &amp; Fadel — 21st Century Skills, 2009</span>
+        <span class="src">Selwyn, 2011 — Education and Technology, Continuum</span>
+        <span class="src">Bawden &amp; Robinson, 2012 — Introduction to Information Science</span>
+        <span class="src">Amadieu &amp; Tricot, 2014 — Apprendre avec le numérique, Retz</span>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-name">Formation stagiaires temps plein anglais — MD</div>
+  <div class="footer-ai">Mis en page avec une IA générative</div>
+</footer>
+
+<script>
+function toggle(id) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
